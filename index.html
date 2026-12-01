@@ -50,7 +50,10 @@ p{margin:0}
 .mini:hover{background:var(--ink);color:var(--paper)}
 
 .hero{position:relative;z-index:2}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px 56px;align-items:center;padding-block:28px 96px}
+.hero .wrap{display:grid;justify-items:center;text-align:center;padding-block:40px 120px}
+.hero .copy{justify-items:center;max-width:760px}
+.hero .lead{margin-inline:auto}
+.hero .cta{justify-items:center}
 .copy{display:grid;gap:24px;min-width:0}
 .kicker{font-family:var(--f-hand);font-size:30px;color:var(--accent);line-height:1}
 h1{color:var(--ink);font-family:var(--f-display);font-size:clamp(46px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em}
@@ -118,7 +121,6 @@ h1 em{font-style:normal;color:var(--accent)}
 footer{background:var(--night);color:var(--mist)}
 footer .wrap{padding-block:22px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
 
-@media (min-width:861px){.sun{left:74%}}
 @media (max-width:860px){
   .hero .wrap{grid-template-columns:minmax(0,1fr);padding-block:12px 72px}
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -130,7 +132,6 @@ footer .wrap{padding-block:22px;font-size:14px;display:flex;justify-content:spac
 <body>
 
 <div class="sky">
-  <div class="stars" id="stars" aria-hidden="true"></div>
   <div class="sun" aria-hidden="true"></div>
 
   <div class="top">
@@ -153,25 +154,6 @@ footer .wrap{padding-block:22px;font-size:14px;display:flex;justify-content:spac
         </div>
       </div>
 
-      <div class="phone-col">
-        <div class="phone" role="img" aria-label="Exemplo de conversa no WhatsApp: você pede uma mensagem para o seu dia e recebe uma imagem com uma frase">
-          <div class="screen">
-            <div class="bar">
-              <span class="av"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="19" r="7" fill="#13213f"/><path d="M16 5v4M7 10l3 3M25 10l-3 3" stroke="#13213f" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-              <div><b>Mensagem para o seu dia</b><span>online</span></div>
-            </div>
-            <div class="chat">
-              <div class="bub me">Olá! Quero receber uma mensagem para o meu dia.<time>08:00</time></div>
-              <div class="typing"><i></i><i></i><i></i></div>
-              <div class="bub them">
-                <div class="card"><span class="tag">Exemplo</span><p id="msg">Hoje, escolha a calma antes da pressa.</p></div>
-                <time>08:01</time>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="note">Conversa e mensagem meramente ilustrativas.</p>
-      </div>
     </div>
   </header>
 </div>
@@ -200,13 +182,6 @@ footer .wrap{padding-block:22px;font-size:14px;display:flex;justify-content:spac
 
 <script>
 (function(){
-  var st=document.getElementById("stars");
-  [[44,5,.8],[88,30,1],[62,78,.7]].forEach(function(c,i){var s=document.createElement("i");s.style.left=c[0]+"%";s.style.top=c[1]+"%";s.style.transform="scale("+c[2]+")";s.style.animationDelay=(-i*9)+"s";s.style.animationDirection=i%2?"reverse":"normal";st.appendChild(s)});
-  var msgs=["Hoje, escolha a calma antes da pressa.","Você não precisa dar conta de tudo. Só do próximo passo.","Que a luz de hoje encontre você de coração aberto.","Pequenos gestos também mudam o dia de alguém."];
-  var el=document.getElementById("msg"),k=0;
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    setInterval(function(){el.style.opacity=0;setTimeout(function(){k=(k+1)%msgs.length;el.textContent=msgs[k];el.style.opacity=1},500)},4200);
-  }
   var b=document.getElementById("copy-num");
   b.addEventListener("click",function(){
     function done(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar número"},2000)}
